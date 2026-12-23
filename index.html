@@ -276,7 +276,7 @@ button.stTab.sel{background:#c5c98f;color:#000;font-weight:bold}
 <input type="range" id="scroll" min="0" max="60" step="0.01" value="0">
 <div class="bar">
   <button id="bWords">Split into Words</button><button id="bChars">Split into Chars</button>
-  <button id="bReset">Reset</button><label class="btn"><input type="checkbox" id="tips" checked> Show Help Tips</label><button id="bTap">● शब्द-दर-शब्द समय (Space)</button>
+  <button id="bReset">Reset</button><label class="btn"><input type="checkbox" id="tips" checked> Show Help Tips</label><label class="btn" title="गाना टाइमलाइन पर दिख रहे हिस्से के अंत में रुक जाए"><input type="checkbox" id="onlyView" checked> सिर्फ़ स्क्रीन जितना बजाएँ</label><button id="bTap">● शब्द-दर-शब्द समय (Space)</button>
   <span class="sp"></span>
   <button id="bFontOpt" title="फ़ॉन्ट, रंग और रेडीमेड स्टाइल चुनें">🎨 फ़ॉन्ट / स्टाइल</button>
   <input type="color" id="c6" value="#0a7cff" style="display:none"><input type="color" id="c7" value="#ffff00" style="display:none">
@@ -408,7 +408,7 @@ button.stTab.sel{background:#c5c98f;color:#000;font-weight:bold}
   </div>
   <div class="fdFoot"><button id="fdReset">⟲ डिफ़ॉल्ट रंग</button><button id="fdCancel">रद्द करें</button><button id="fdOk">ठीक है</button></div>
 </div></div>
-<div id="helpDlg"><div><p><b>❓ Help: इस्तेमाल करने का तरीका</b><button id="helpX">✕ बंद करें</button></p><section><h4>काम का क्रम</h4><ul><li><b>गाना (MP3)</b> चुनें, फिर <b>बोल डालें</b> (एक पंक्ति = स्क्रीन की एक लाइन)।</li><li>क्रम 1 में हर लाइन का समय लगाएँ, फिर क्रम 2 (Fine Adjustment) में बारीक़ सुधार करें।</li><li><b>👁 पूरा प्रीव्यू</b> से जाँचें, फिर <b>🎬 वीडियो सेव करें</b>।</li></ul><h4>क्रम 1: लाइन सेट करना</h4><ul><li>▶ से गाना चलाएँ। लाइन शुरू होते ही <b>Space</b> दबाए रखें, लाइन ख़त्म होने पर छोड़ें।</li><li><b>Delete</b> = चुनी लाइन का समय मिटाएँ। <b>Backspace</b> = पिछली लाइन दोबारा रिकॉर्ड करें।</li><li>बोल पर क्लिक = बोल बदलें। लाइन पर <b>राइट-क्लिक</b> = ऊपर/नीचे खाली लाइन जोड़ें या लाइन मिटाएँ।</li></ul><h4>शब्दों का समय (Fine Adjustment)</h4><ul><li>पहले <b>Split into Words</b> दबाएँ (अक्षरों के लिए <b>Split into Chars</b>)।</li><li><b>पूरा क्रम खिसकाना हो:</b> शब्द के अंत वाला गोला (या बीच की खड़ी रेखा) पकड़कर खींचें। आगे के सारे शब्द साथ खिसकेंगे।</li><li><b>सिर्फ़ दो शब्दों के बीच की सीमा बदलनी हो:</b> <b>Shift</b> दबाकर खींचें। बाकी शब्द अपनी जगह रहेंगे।</li><li><b>पीले किनारे:</b> लाइन का शुरू / अंत। शब्दों में बँटी लाइन में सिर्फ़ पहला या आख़िरी शब्द बदलता है।</li><li><b>लाइन के बीच से खींचें:</b> पूरी लाइन खिसकेगी। <b>Shift</b> के साथ: यह और आगे की सभी लाइनें।</li><li><b>नीला बॉक्स</b> खींचें = अगले शब्द की शुरुआत बदलें। उस पर क्लिक = दोनों शब्द जोड़ें। <b>नारंगी बॉक्स</b> पर क्लिक = दोबारा अलग करें।</li><li><b>Reset</b> = इस लाइन के शब्दों का बँटवारा शुरू जैसा करें।</li></ul><h4>गाते हुए समय लगाना</h4><ul><li><b>● शब्द-दर-शब्द समय</b> दबाएँ, फिर हर शब्द शुरू होते ही <b>Space</b> दबाएँ।</li><li>शब्द के बाद रुकावट हो तो <b>Enter</b>। रोकने के लिए <b>■ रोकें</b> या <b>Esc</b>।</li><li>तेज़ गाना हो तो <b>गति</b> में -50 लिखकर धीमा करें, बाद में 0 कर दें।</li></ul><h4>कीबोर्ड (Fine Adjustment)</h4><ul><li><b>Space</b> = चलाएँ / रोकें</li><li><b>← →</b> = लाइन 0.05 सेकंड पीछे / आगे (<b>Shift</b> के साथ 0.5 सेकंड)</li><li><b>S</b> = लाल रेखा से लाइन शुरू हो। <b>E</b> = लाल रेखा पर लाइन ख़त्म हो।</li><li><b>Ctrl+Z</b> = वापस, <b>Ctrl+Y</b> = दोबारा, <b>Ctrl+S</b> = प्रोजेक्ट सेव</li></ul><h4>स्क्रीन और सेव</h4><ul><li>टाइमलाइन पर खाली जगह क्लिक = गाना वहाँ से। माउस का पहिया = आगे-पीछे। <b>⊕ ⊖</b> = ज़ूम।</li><li>प्रीव्यू पर फोटो खींचकर खिसकाएँ, पहिये से ज़ूम करें।</li><li><b>💾 प्रोजेक्ट सेव</b> से बोल, समय, गाना और फोटो एक फ़ाइल में रहते हैं।</li></ul></section></div></div>
+<div id="helpDlg"><div><p><b>❓ Help: इस्तेमाल करने का तरीका</b><button id="helpX">✕ बंद करें</button></p><section><h4>काम का क्रम</h4><ul><li><b>गाना (MP3)</b> चुनें, फिर <b>बोल डालें</b> (एक पंक्ति = स्क्रीन की एक लाइन)।</li><li>क्रम 1 में हर लाइन का समय लगाएँ, फिर क्रम 2 (Fine Adjustment) में बारीक़ सुधार करें।</li><li><b>👁 पूरा प्रीव्यू</b> से जाँचें, फिर <b>🎬 वीडियो सेव करें</b>।</li></ul><h4>क्रम 1: लाइन सेट करना</h4><ul><li>▶ से गाना चलाएँ। लाइन शुरू होते ही <b>Space</b> दबाए रखें, लाइन ख़त्म होने पर छोड़ें।</li><li><b>Delete</b> = चुनी लाइन का समय मिटाएँ। <b>Backspace</b> = पिछली लाइन दोबारा रिकॉर्ड करें।</li><li>बोल पर क्लिक = बोल बदलें। लाइन पर <b>राइट-क्लिक</b> = ऊपर/नीचे खाली लाइन जोड़ें या लाइन मिटाएँ।</li></ul><h4>शब्दों का समय (Fine Adjustment)</h4><ul><li>पहले <b>Split into Words</b> दबाएँ (अक्षरों के लिए <b>Split into Chars</b>)।</li><li><b>पूरा क्रम खिसकाना हो:</b> शब्द के अंत वाला गोला (या बीच की खड़ी रेखा) पकड़कर खींचें। आगे के सारे शब्द साथ खिसकेंगे।</li><li><b>सिर्फ़ दो शब्दों के बीच की सीमा बदलनी हो:</b> <b>Shift</b> दबाकर खींचें। बाकी शब्द अपनी जगह रहेंगे।</li><li><b>पीले किनारे:</b> लाइन का शुरू / अंत। शब्दों में बँटी लाइन में सिर्फ़ पहला या आख़िरी शब्द बदलता है।</li><li><b>लाइन के बीच से खींचें:</b> पूरी लाइन खिसकेगी। <b>Shift</b> के साथ: यह और आगे की सभी लाइनें।</li><li><b>नीला बॉक्स</b> खींचें = अगले शब्द की शुरुआत बदलें। उस पर क्लिक = दोनों शब्द जोड़ें। <b>नारंगी बॉक्स</b> पर क्लिक = दोबारा अलग करें।</li><li><b>Reset</b> = इस लाइन के शब्दों का बँटवारा शुरू जैसा करें।</li></ul><h4>गाते हुए समय लगाना</h4><ul><li><b>● शब्द-दर-शब्द समय</b> दबाएँ, फिर हर शब्द शुरू होते ही <b>Space</b> दबाएँ।</li><li>शब्द के बाद रुकावट हो तो <b>Enter</b>। रोकने के लिए <b>■ रोकें</b> या <b>Esc</b>।</li><li>तेज़ गाना हो तो <b>गति</b> में -50 लिखकर धीमा करें, बाद में 0 कर दें।</li></ul><h4>कीबोर्ड (Fine Adjustment)</h4><ul><li><b>Space</b> = चलाएँ / रोकें</li><li><b>सिर्फ़ स्क्रीन जितना बजाएँ</b> पर टिक हो तो गाना दिख रहे हिस्से के अंत में रुकता है। <b>⊕ ⊖</b> से हिस्सा छोटा-बड़ा करें।</li><li><b>← →</b> = लाइन 0.05 सेकंड पीछे / आगे (<b>Shift</b> के साथ 0.5 सेकंड)</li><li><b>S</b> = लाल रेखा से लाइन शुरू हो। <b>E</b> = लाल रेखा पर लाइन ख़त्म हो।</li><li><b>Ctrl+Z</b> = वापस, <b>Ctrl+Y</b> = दोबारा, <b>Ctrl+S</b> = प्रोजेक्ट सेव</li></ul><h4>स्क्रीन और सेव</h4><ul><li>टाइमलाइन पर खाली जगह क्लिक = गाना वहाँ से। माउस का पहिया = आगे-पीछे। <b>⊕ ⊖</b> = ज़ूम।</li><li>प्रीव्यू पर फोटो खींचकर खिसकाएँ, पहिये से ज़ूम करें।</li><li><b>💾 प्रोजेक्ट सेव</b> से बोल, समय, गाना और फोटो एक फ़ाइल में रहते हैं।</li></ul></section></div></div>
 <div id="xprog"><div>
   <b id="xTitle">वीडियो तेज़ी से बन रहा है…</b>
   <canvas id="xThumb" width="320" height="180"></canvas>
@@ -2404,10 +2404,15 @@ $('bOk').onclick=()=>{
   const rows=$('text').value.split('\n').map(s=>s.trim().replace(/\s+/g,' ')).filter(Boolean);
   push();stopTap();
   const old=[...lines];let t=1;
-  lines=rows.map(text=>{
-    const k=old.findIndex(l=>l&&l.text===text);
-    let l;
-    if(k>=0){l=old[k];old[k]=null}else l={text,rec:false,units:spread(text,t,t+4)};
+  const found=rows.map(text=>{const k=old.findIndex(l=>l&&l.text===text);if(k<0)return null;const l=old[k];old[k]=null;return l});
+  const likeness=(x,y)=>{const w=x.split(' '),z=y.split(' ');return w.filter(q=>z.includes(q)).length/Math.max(w.length,z.length)};
+  lines=rows.map((text,i)=>{
+    let l=found[i];
+    if(!l){
+      let k=rows.length===old.length&&old[i]?i:-1;
+      if(k<0){let best=.49;old.forEach((o,j)=>{if(!o)return;const v=likeness(o.text,text);if(v>best){best=v;k=j}})}
+      if(k>=0){l=old[k];old[k]=null;retime(l,text)}else l={text,rec:false,units:spread(text,t,t+4)};
+    }
     t=lEnd(l)+.5;return l;
   });
   $('modal').style.display='none';
@@ -2466,8 +2471,8 @@ function fontBox(l){
 }
 function render(){
   $('rows').innerHTML=lines.map((l,i)=>l.rec?`<tr data-i="${i}" class="${i===(chosen??cur)?'sel':''}"><td>☑ ${String(i+1).padStart(3,'0')}</td>
-    <td><input type="number" step="0.1" min="0" data-k="s" value="${lStart(l).toFixed(2)}"></td>
-    <td><input type="number" step="0.1" min="0" data-k="e" value="${lEnd(l).toFixed(2)}"></td><td class="txt"><span class="lyr" title="क्लिक करके बोल बदलें"${fontStyle(l)}>${esc(l.text)}</span><span class="fp">${fontBox(l)}</span></td></tr>`:'').join('');
+    <td><input type="number" title="लाइन कब शुरू हो (सेकंड)" step="0.1" min="0" data-k="s" value="${lStart(l).toFixed(2)}"></td>
+    <td><input type="number" title="लाइन कब ख़त्म हो (सेकंड)" step="0.1" min="0" data-k="e" value="${lEnd(l).toFixed(2)}"></td><td class="txt"><span class="lyr" title="क्लिक करके बोल बदलें"${fontStyle(l)}>${esc(l.text)}</span><span class="fp">${fontBox(l)}</span></td></tr>`:'').join('');
   const n=lines.filter(l=>!l.rec).length;
   $('left_count').textContent=lines.length?(n?`${lines.length-n} लाइन हो गईं, ${n} बाकी`:'सभी लाइनें सेट हो गईं ✓'):'';
   shown=-1;
@@ -2590,13 +2595,49 @@ function editText(i){
     const v=inp.value.trim().replace(/\s+/g,' ');
     if(ok&&v&&v!==old){
       push();
-      l.text=v;l.units=spread(v,lStart(l),lEnd(l));delete l.split;delete l.open;
-      store();info();hint('बोल बदल गए। ज़रूरत हो तो Fine Adjustment में समय ठीक करें।');
+      retime(l,v);
+      store();info();hint('बोल बदल गए। लगाया हुआ समय वही रहा। (Ctrl+Z = वापस)');
     }else render();
   };
   inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')fin(true);else if(e.key==='Escape')fin(false)};
   inp.onblur=()=>fin(true);
   inp.onclick=e=>e.stopPropagation();
+}
+// बोल बदलने पर लगाया हुआ शब्दों का समय वहीं रहे
+function retime(l,v){
+  const a=lStart(l),b=lEnd(l);
+  l.text=v;delete l.open;
+  if(!l.split){l.units=spread(v,a,b);return}
+  const g=[];
+  for(const u of l.units){const p=g[g.length-1];if(p&&p[0].w===u.w)p.push(u);else g.push([u])}
+  const nw=v.split(' '),old=g.map(x=>x.map(u=>u.t).join('').split(' '));
+  const same=(i,at)=>at>=0&&old[i].every((w,k)=>nw[at+k]===w);
+  const total=old.reduce((n,x)=>n+x.length,0);
+  // एक शब्द के अंदर नए अक्षर पुराने खानों में बाँटें
+  const fill=(units,text)=>{
+    if(units.map(u=>u.t).join('')===text)return units;
+    const c=units.length>1?akshars(text):[text],m=Math.min(units.length,c.length),end=units[units.length-1].e;
+    const out=units.slice(0,m).map((u,i)=>{const x={...u,t:c.slice(Math.round(i*c.length/m),Math.round((i+1)*c.length/m)).join('')};delete x.j;return x});
+    out[m-1].e=end;return out;
+  };
+  let out;
+  if(total===nw.length){   // शब्द उतने ही: हर शब्द अपने पुराने समय पर
+    let k=0;
+    out=g.map((x,i)=>{const t=nw.slice(k,k+=old[i].length).join(' ');return fill(x,t)});
+  }else{                   // शब्द घटे-बढ़े: सिर्फ़ बदले हुए हिस्से का समय दोबारा बँटे
+    let i=0,pn=0,j=g.length,sn=0;
+    while(i<j&&same(i,pn)){pn+=old[i].length;i++}
+    while(j>i&&nw.length-sn-old[j-1].length>=pn&&same(j-1,nw.length-sn-old[j-1].length)){j--;sn+=old[j].length}
+    if(pn+sn<nw.length&&i===j){if(i>0){i--;pn-=old[i].length}else{sn-=old[j].length;j++}}
+    const mid=nw.slice(pn,nw.length-sn),head=g.slice(0,i),tail=g.slice(j);
+    const made=mid.length?spread(mid.join(' '),g[i][0].s,g[j-1][g[j-1].length-1].e).map(u=>[u]):[];
+    if(!mid.length&&i<j){
+      if(head.length){const h=head[head.length-1];h[h.length-1].e=g[j-1][g[j-1].length-1].e}
+      else if(tail.length)tail[0][0].s=g[i][0].s;
+    }
+    out=[...head,...made,...tail];
+  }
+  l.units=out.flatMap((x,w)=>x.map(u=>({...u,w})));
 }
 function shift(l,d){delete l.open;l.units.forEach(u=>{u.s=r2(Math.max(0,u.s+d));u.e=r2(Math.max(0,u.e+d))})}
 const canRec=()=>screen===1&&!audio.paused&&ri<lines.length&&!exporting;
@@ -2684,11 +2725,15 @@ function drawMini(t){
 }
 
 /* ---------- प्लेबैक ---------- */
+const viewOnly=()=>screen===2&&!previewing&&!exporting&&!tap&&$('onlyView').checked;
+const viewEnd=()=>T(tl.clientWidth-3);
 function toggle(){
   if(exporting)return;
   if(!hasAudio)return hint('पहले गाना चुनें।');
   stopAt=null;
   if(!audio.paused)return audio.pause();
+  // लाल रेखा स्क्रीन से बाहर या आख़िर में हो तो दिख रहे हिस्से की शुरुआत से बजाएँ
+  if(viewOnly()&&(now()<view-.05||now()>=viewEnd()-.05))audio.currentTime=view;
   audio.play();
 }
 $('bPlay').onclick=()=>{$('bPlay').blur();toggle()};
@@ -3150,7 +3195,7 @@ function moveLine(x){
 }
 tl.onpointermove=e=>{
   const x=timelineX(e),y=e.clientY-tl.getBoundingClientRect().top;
-  if(!drag){const h=hit(x,y);tl.style.cursor=h?(h.k==='move'?'grab':h.k==='split'||h.k==='unjoin'?'pointer':'ew-resize'):'default';return}
+  if(!drag){const h=hit(x,y);tl.title=tlTip(h);tl.style.cursor=h?(h.k==='move'?'grab':h.k==='split'||h.k==='unjoin'?'pointer':'ew-resize'):'default';return}
   const t=drag.off!==undefined?r3(Math.max(0,T(x)+drag.off)):r2(Math.max(0,T(x)));
   if(drag.k==='seek'){audio.currentTime=t;return}
   if(drag.k==='move'){moveLine(x);return}
@@ -3640,6 +3685,25 @@ $('bHelp').onclick=()=>helpOpen(true);
 $('helpX').onclick=()=>helpOpen(false);
 addEventListener('keydown',e=>{if($('helpDlg').style.display!=='flex')return;e.stopPropagation();if(e.key==='Escape')helpOpen(false)},true);
 
+/* ---------- माउस ऊपर ले जाने पर काम दिखे ---------- */
+function tlTip(h){
+  const l=lines[cur];if(!h||!l)return 'क्लिक करें = गाना यहाँ से। पहिया घुमाएँ = आगे-पीछे';
+  if(h.k==='move')return 'खींचें = पूरी लाइन खिसकाएँ (Shift = आगे की सभी लाइनें भी)';
+  if(h.k==='first')return 'खींचें = लाइन की शुरुआत';
+  if(h.k==='end')return h.i<l.units.length-1?'खींचें = इस शब्द का अंत, आगे के शब्द साथ खिसकेंगे (Shift = सिर्फ़ सीमा)':'खींचें = लाइन का अंत';
+  if(h.k==='split')return 'क्लिक = शब्द को यहाँ से दो हिस्सों में बाँटें';
+  if(h.k==='unjoin')return 'क्लिक = जुड़े शब्द अलग करें';
+  return l.units[h.i].w!==l.units[h.i-1].w?'खींचें = अगले शब्द की शुरुआत। क्लिक = दोनों शब्द जोड़ें':'खींचें = हिस्से की सीमा। क्लिक = दोनों हिस्से जोड़ें';
+}
+const TIPS={tab1:'हर लाइन का शुरू और अंत लगाएँ',tab2:'लाइन और शब्दों का समय बारीक़ी से ठीक करें',fAudio:'गाने की MP3 फ़ाइल चुनें',bPrevWork:'पिछली बार का काम वापस लाएँ',bLyrics:'पूरे गाने के बोल लिखें या बदलें',fProj:'सेव किया हुआ प्रोजेक्ट खोलें',bFull:'पूरी वीडियो कैसी दिखेगी, देखें',bHelp:'इस्तेमाल करने का तरीका',bExport:'कराओके वीडियो बनाकर डाउनलोड करें',bExit:'वीडियो एडिटर: फोटो, वीडियो, संगीत पट्टियाँ',
+bMute:'आवाज़ बंद / चालू',bPlay1:'गाना चलाएँ / रोकें',bStop:'रोककर शुरुआत पर जाएँ',seek:'गाने में आगे-पीछे जाएँ',hold:'लाइन शुरू होते ही दबाएँ, ख़त्म होने पर छोड़ें',bClear:'चुनी हुई लाइन का समय मिटाएँ',bGo2:'चुनी लाइन को Fine Adjustment में खोलें',
+fx:'गाते हुए रंग भरने का असर दिखाएँ या छिपाएँ',bUndo:'पिछला बदलाव वापस (Ctrl+Z)',bRedo:'वापस किया बदलाव दोबारा (Ctrl+Y)',bOut:'टाइमलाइन छोटी करें (ज़्यादा गाना दिखे)',bIn:'टाइमलाइन बड़ी करें (बारीक़ काम के लिए)',bPlay:'चलाएँ / रोकें (Space)',vol:'आवाज़ कम-ज़्यादा',scroll:'टाइमलाइन आगे-पीछे खिसकाएँ',
+bWords:'लाइन को शब्दों में बाँटें, ताकि हर शब्द का समय लगे',bChars:'लाइन को अक्षरों में बाँटें',bReset:'इस लाइन के शब्दों का बँटवारा शुरू जैसा करें',tips:'टाइमलाइन पर मदद के संकेत दिखाएँ',onlyView:'गाना टाइमलाइन पर दिख रहे हिस्से के अंत में रुके',bTap:'गाना सुनते हुए हर शब्द पर Space दबाकर समय लगाएँ',
+bFontOpt:'फ़ॉन्ट, रंग और रेडीमेड स्टाइल चुनें',size:'अक्षर छोटे-बड़े करें',sizeN:'अक्षर का साइज़ नंबर में',c0:'गाने से पहले अक्षर का रंग',c1:'गाने से पहले बॉर्डर का रंग',c2:'गाने से पहले परछाईं का रंग',c3:'गाने के बाद अक्षर का रंग',c4:'गाने के बाद बॉर्डर का रंग',c5:'गाने के बाद परछाईं का रंग',fBg:'पीछे लगाने की फोटो चुनें',bBg:'पृष्ठभूमि बदलें: काली, हरी या फोटो'};
+for(const [id,t] of Object.entries(TIPS)){const el=$(id);(el.closest('label')||el).title=t}
+const EVTIP={on:'वीडियो में संगीत पट्टियाँ दिखाएँ',st:'पट्टियों का डिज़ाइन',col:'पट्टियों का रंग',c:'अपना रंग चुनें',sz:'पट्टियों की ऊँचाई',sp:'पट्टियों के उछलने की गति'};
+document.querySelectorAll('[data-ev]').forEach(el=>{const t=EVTIP[el.dataset.ev];if(t)(el.closest('label')||el).title=t});
+
 /* ---------- कीबोर्ड ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.blur()});
 let holdKey=null;
@@ -3686,7 +3750,8 @@ function frame(){
   if(stopAt!==null&&t>=stopAt){audio.pause();stopAt=null}
   if(!audio.paused&&!drag){
     if(screen===1&&!tap&&!hold){const i=lines.findIndex(l=>l.rec&&t>=lStart(l)&&t<lEnd(l));if(i>=0&&i!==cur){cur=i;info()}}
-    followPlay(t);
+    if(!viewOnly())followPlay(t);
+    else if(t>=viewEnd())audio.pause();
   }
   $('bPlay').textContent=audio.paused?'▶':'❚❚';
   $('clock').textContent=t.toFixed(2);
