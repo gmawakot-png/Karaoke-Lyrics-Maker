@@ -2348,6 +2348,24 @@ function spread(text,start,end){
   const w=text.split(/\s+/),n=w.map(x=>akshars(x).length),total=n.reduce((a,b)=>a+b,0);let k=0;
   return w.map((t,i)=>{const s=start+(end-start)*k/total;k+=n[i];return{t,w:i,s:r2(s),e:r2(start+(end-start)*k/total)}});
 }
+// लाइन को छोटा करते समय शब्द एक जगह न दबें: सबका समय अनुपात में घटे
+function trimStart(units,b,src=units){
+  const a=src[0].s,e=src[src.length-1].e,k=(e-b)/(e-a),f=t=>a<b?(k>0?r3(b+(t-a)*k):Math.max(t,b)):t;
+  units.forEach((u,i)=>{const s0=src[i].s,e0=src[i].e;u.s=f(s0);u.e=f(e0)});
+}
+function trimEnd(units,t){
+  const a=units[0].s,e=units[units.length-1].e;if(e<=t)return;
+  const k=(t-a)/(e-a),f=v=>k>0?r3(a+(v-a)*k):Math.min(v,t);
+  units.forEach(u=>{u.s=f(u.s);u.e=f(u.e)});
+}
+// पहले से दबे हुए (शून्य समय वाले) शब्दों को पूरी लाइन में दोबारा बाँटें
+function heal(l){
+  if(!l.rec)return;
+  const g=new Map();
+  for(const u of l.units){const x=g.get(u.w);if(x)x[1]=u.e;else g.set(u.w,[u.s,u.e])}
+  const n=l.text.split(/\s+/).length;
+  if(g.size>1&&(lEnd(l)-lStart(l))/n>=.15&&[...g.values()].some(x=>x[1]-x[0]<.08))l.units=spread(l.text,lStart(l),lEnd(l));
+}
 function toChars(l){
   toWords(l);
   const br=new Set();
@@ -2384,6 +2402,7 @@ function load(d){
   lines=ls;ri=d.ri||0;cur=0;opened=false;$('fxo').value='';
   for(const k of SETS)if(d.settings&&d.settings[k]!==undefined)$(k).value=d.settings[k];
   useSungDefault(d);
+  lines.forEach(heal);
   if(!(d.colorsV>=3))for(const l of lines)if(l.colors)for(const k of [3,4,5,7])l.colors[k]=$('c'+k).value;
 }
 /* गाना और फोटो ब्राउज़र में याद रखना */
@@ -2465,7 +2484,7 @@ function doTap(){
   const t=r2(now()),l=lines[tap.li],u=l.units;
   if(tap.wi===0){
     const p=lines[tap.li-1];
-    if(p&&p.rec&&lEnd(p)>t)p.units.forEach(x=>{x.s=Math.min(x.s,t);x.e=Math.min(x.e,t)});
+    if(p&&p.rec&&lEnd(p)>t)trimEnd(p.units,t);
     l.rec=true;l.split=true;cur=tap.li;
   }else u[tap.wi-1].e=t;
   for(let i=tap.wi;i<u.length;i++){u[i].s=r2(t+(i-tap.wi)*.5);u[i].e=r2(u[i].s+.5)}
@@ -2698,7 +2717,7 @@ function holdEnd(){
   if(p&&p.rec&&adjusted(p)){if(a<lEnd(p)){a=lEnd(p);b=Math.max(b,r2(a+.5))}}
   else if(p&&p.rec){
     if(p.open){p.units=spread(p.text,lStart(p),Math.min(a,lStart(p)+8));delete p.open;delete p.split}
-    else if(lEnd(p)>a)p.units.forEach(u=>{u.s=Math.min(u.s,a);u.e=Math.min(u.e,a)});
+    else if(lEnd(p)>a)trimEnd(p.units,a);
   }
   const l=lines[ri];
   if(tapped)b=r2(a+4);
@@ -3219,7 +3238,7 @@ function moveLine(x){
   if(drag.all)lines.slice(cur+1).forEach(m=>{if(m.rec)shift(m,d)});
   else{
     const a=lStart(l),b=lEnd(l);
-    if(p&&p.rec&&lEnd(p)>a)p.units.forEach(u=>{u.s=Math.min(u.s,a);u.e=Math.min(u.e,a)});
+    if(p&&p.rec&&lEnd(p)>a)trimEnd(p.units,a);
     // आगे खींचने पर अगली लाइनें दबती नहीं, अपनी लंबाई के साथ आगे खिसक जाती हैं
     let end=b;
     for(const m of lines.slice(cur+1)){
@@ -3274,7 +3293,7 @@ tl.onpointermove=e=>{
     if(next)d=Math.min(d,Math.max(0,drag.next[drag.next.length-1].e-.3-o[o.length-1].e));
     u[i].e=r3(o[i].e+d);
     for(let j=i+1;j<u.length;j++){u[j].s=r3(o[j].s+d);u[j].e=r3(o[j].e+d)}
-    if(next){const b=lEnd(l);next.units.forEach((q,j)=>{q.s=Math.max(drag.next[j].s,b);q.e=Math.max(drag.next[j].e,b)})}
+    if(next){const b=lEnd(l);trimStart(next.units,b,drag.next)}
   }
   else{
     const i=drag.i,a=u[i],n=u[i+1],joined=n&&Math.abs(n.s-a.e)<.011;
@@ -3319,8 +3338,8 @@ $('bOut').onclick=()=>setZoom(pps/1.3);
 $('bUndo').onclick=()=>step(undo,redo);
 $('bRedo').onclick=()=>step(redo,undo);
 function edit(fn){if(!lines[cur]||tap)return;push();fn(lines[cur]);store();info()}
-$('bWords').onclick=()=>edit(l=>{toWords(l);l.split=true});
-$('bChars').onclick=()=>edit(l=>{toChars(l);l.split=true});
+$('bWords').onclick=()=>edit(l=>{heal(l);toWords(l);l.split=true});
+$('bChars').onclick=()=>edit(l=>{heal(l);toChars(l);l.split=true});
 $('bReset').onclick=()=>edit(l=>{l.units=spread(l.text,lStart(l),lEnd(l));delete l.split});
 
 /* ---------- पृष्ठभूमि, प्रोजेक्ट ---------- */
@@ -3351,7 +3370,7 @@ function askName(def){
     const done=v=>{$('nameDlg').style.display='none';res(v)};
     $('nameOk').onclick=()=>done(cleanName(inp.value)||def);
     $('nameNo').onclick=()=>done(null);
-    inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('nameOk').click()}else if(e.key==='Escape')done(null)};
+    inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();$('nameOk').click()}else if(e.key==='Escape')done(null)};
   });
 }
 addEventListener('keydown',e=>{if($('nameDlg').style.display==='flex'&&e.target!==$('nameIn'))e.stopPropagation()},true);
@@ -4302,7 +4321,7 @@ function setEnd(){
   if(b<a+.3)return hint('लाल रेखा को लाइन की शुरुआत से आगे रखें।');
   push();const k=(b-a)/(lEnd(l)-a);
   l.units.forEach(u=>{u.s=r2(a+(u.s-a)*k);u.e=r2(a+(u.e-a)*k)});l.rec=true;delete l.open;
-  const n=lines[cur+1];if(n&&n.rec&&lStart(n)<b)n.units.forEach(u=>{u.s=Math.max(u.s,b);u.e=Math.max(u.e,b)});
+  const n=lines[cur+1];if(n&&n.rec&&lStart(n)<b)trimStart(n.units,b);
   store();info();
 }
 const setStart=()=>{if(lines[cur])nudge(r2(now()-lStart(lines[cur])))};
