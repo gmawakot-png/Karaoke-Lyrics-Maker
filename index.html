@@ -401,6 +401,7 @@ button.stTab.sel{background:#c5c98f;color:#000;font-weight:bold}
         <label>y offset <input type="number" data-fx="sy" min="-30" max="30"></label>
         <label>Rotate <input type="number" data-fx="rot" min="-30" max="30"></label>
         <label>Transparency % <input type="number" data-fx="tr" min="0" max="90" step="5"></label>
+        <label title="लंबी लाइन दो हिस्सों में दिखे तो उनके बीच की दूरी। मात्रा दबे तो बढ़ाएँ">↕ मात्रा की दूरी <input type="number" data-fx="gap" min="110" max="230" step="5"></label>
       </div>
       <div class="fdRow"><b>गाने से पहले:</b>
         <label>अक्षर <input type="color" id="dc0"></label><label>बॉर्डर <input type="color" id="dc1"></label><label>परछाईं <input type="color" id="dc2"></label><label>बाहरी लाइन <input type="color" id="dc6"></label>
@@ -2846,7 +2847,7 @@ $('fAudio').onchange=async e=>{
 audio.onloadedmetadata=()=>$('scroll').max=$('seek').max=audio.duration;
 
 /* ---------- स्क्रीन के अक्षर ---------- */
-const FX0={b:1,i:0,u:0,ol:100,shadow:1,sx:9,sy:-7,glow:0,rot:0,tr:0};
+const FX0={b:1,i:0,u:0,ol:100,shadow:1,sx:9,sy:-7,glow:0,rot:0,tr:0,gap:150};
 const projFx=()=>{try{return {...FX0,...JSON.parse($('fxo').value||'{}')}}catch(e){return {...FX0}}};
 const lineFx=l=>({...projFx(),...((l&&l.fxo)||{})});
 const sizeOf=l=>(l&&l.size)||+$('size').value;
@@ -2873,7 +2874,7 @@ function layout(c,l,W){
 }
 // sw = पूरी लाइन में कितनी चौड़ाई गाई जा चुकी है; grow: -1 ऊपर बढ़े, 0 बीच से, 1 नीचे बढ़े
 function drawBlock(c,l,W,y,grow,sw,colors,dx){
-  const {w,size,rows}=layout(c,l,W),F=lineFx(l),lh=size*1.25;
+  const {w,size,rows}=layout(c,l,W),F=lineFx(l),lh=size*F.gap/100;
   let ry=y-lh*(rows.length-1)*(1-grow)/2;
   c.save();c.textBaseline='middle';c.globalAlpha*=1-F.tr/100;
   for(const r of rows){
@@ -2998,7 +2999,7 @@ function drawPreview(t){
   if(mode==='all'){
     // पूरा गीत: सूची की दूरी अक्षर के साइज़ के हिसाब से, ताकि बड़े अक्षर आपस में न टकराएँ।
     const most=Math.max(...recorded.map(x=>layout(pc,x.l,W).rows.length));
-    const lineH=Math.max(fs*1.6+fs*1.25*(most-1),H*.1);
+    const lineH=Math.max(fs*1.6+fs*projFx().gap/100*(most-1),H*.1);
     const visible=Math.max(3,Math.floor(H/lineH));
     recorded.forEach((item,k)=>{
       const rel=k-c,y=H*.5+rel*lineH;
@@ -3969,7 +3970,7 @@ function fdPreview(){
   c.font=fontStr(null,sizeOf(null)*1.4*W/1280);
   const rows=rowsOf(c,text,W*.92);
   // हर पंक्ति का आधा हिस्सा "गाया हुआ" दिखाएँ
-  const lh=sizeOf(null)*1.4*W/1280*1.25;
+  const lh=sizeOf(null)*1.4*W/1280*projFx().gap/100;
   rows.forEach((r,k)=>drawBlock(c,{text:r.s},W,H/2+(k-(rows.length-1)/2)*lh,0,c.measureText(r.s).width/2,null,0));
 }
 function thumb(cols,font,solo){
