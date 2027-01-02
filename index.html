@@ -2922,7 +2922,7 @@ function sungWidth(c,l,t){
     if(p&&p.w!==u.w)pos++;
     const a=Math.max(x,c.measureText(l.text.slice(0,pos)).width);
     pos+=u.t.length;
-    const b=Math.max(a,c.measureText(l.text.slice(0,pos)).width);
+    const n=l.units[i+1],b=Math.max(a,c.measureText(l.text.slice(0,n&&n.w!==u.w?pos+1:pos)).width);
     if(t>=u.e)x=b;
     else{if(t>u.s)x=a+(b-a)*(t-u.s)/(u.e-u.s);break}
   }
@@ -3348,7 +3348,9 @@ const bgNames=['काली','हरी','फोटो'];
 function setBg(m){bgMode=m;$('bBg').textContent='पृष्ठभूमि: '+bgNames[m]}
 $('bBg').onclick=()=>setBg((bgMode+1)%(bgImg?3:2));
 function useBg(f,on){const i=new Image();i.onload=()=>{bgImg=i;if(on)setBg(2)};i.src=URL.createObjectURL(f)}
-$('fBg').onchange=e=>{const f=e.target.files[0];if(!f)return;useBg(f,true);idb('readwrite',s=>s.put(f,'bg'))};
+$('fBg').onchange=e=>{const f=e.target.files[0];if(!f)return;e.target.value='';
+  if(evM.photos.length||evM.video){evM.photos=[];evM.video=null;evLoad();evSave()}
+  useBg(f,true);idb('readwrite',s=>s.put(f,'bg'))};
 SETS.forEach(k=>$(k).addEventListener('change',()=>{store();$(k).blur()}));
 COLOR_HINT();
 function COLOR_HINT(){for(let n=0;n<8;n++)$('c'+n).addEventListener('change',()=>{
@@ -3387,7 +3389,7 @@ async function saveProject(){
   let note='';
   try{
     if(hasAudio&&audio.src){const b=songFile;d.audio={name:audioName,type:b.type,data:await blobToURL(b)}}
-    const bg=await idb('readonly',s=>s.get('bg'));
+    const bg=bgImg&&await idb('readonly',s=>s.get('bg'));
     if(bg)d.bg={name:bg.name||'bg',type:bg.type,data:await blobToURL(bg)};
     const fb=customFonts[$('font').value];
     if(fb)d.font={name:$('font').value,type:fb.type,data:await blobToURL(fb)};
@@ -3889,8 +3891,6 @@ let previous=null;
     useSungDefault(previous);
   }
   render();
-  const b=await idb('readonly',s=>s.get('bg'));
-  if(b)useBg(b,false);
 })();
 $('bPrevWork').onclick=async()=>{
   try{
@@ -3899,6 +3899,7 @@ $('bPrevWork').onclick=async()=>{
     const a=await idb('readonly',s=>s.get('audio'));
     if(a&&(!name||a.name===name))await useAudio(a);
     else if(name!==audioName){audio.removeAttribute('src');audio.load();hasAudio=false;peaks=[];audioName=name}
+    const pb=await idb('readonly',s=>s.get('bg'));if(pb)useBg(pb,true);
     chosen=null;ri=firstUnset();store();select(0,true);
     $('bPrevWork').style.display='none';
     hint(hasAudio?'पिछला काम वापस आ गया।':'पिछला काम आ गया। अब वही गाना चुनें: '+name);
@@ -4161,8 +4162,8 @@ function evLoad(){
 }
 const evSave=()=>idb('readwrite',s=>s.put(evM,'editor'));
 $('evList').onclick=e=>{const k=e.target.dataset.k;if(!k)return;if(k==='photos')evM.photos.splice(+e.target.dataset.i,1);else evM[k]=null;if(!evM.photos.length&&!evM.video){bgImg=null;setBg(0)}evLoad();evSave()};
-$('evP').onchange=e=>{evM.photos.push(...e.target.files);evM.video=null;e.target.value='';evLoad();evSave()};
-$('evV').onchange=e=>{if(e.target.files[0])evM.video=e.target.files[0];e.target.value='';evLoad();evSave()};
+$('evP').onchange=e=>{evM.photos.push(...e.target.files);evM.video=null;setBg(2);e.target.value='';evLoad();evSave()};
+$('evV').onchange=e=>{if(e.target.files[0]){evM.video=e.target.files[0];setBg(2)}e.target.value='';evLoad();evSave()};
 $('evO').onchange=e=>{if(e.target.files[0])evM.over=e.target.files[0];e.target.value='';evLoad();evSave()};
 document.querySelectorAll('[data-ev]').forEach(el=>{
   const k=el.dataset.ev,c=el.type==='checkbox';
@@ -4184,7 +4185,7 @@ function evPick(t){
       if(audio.paused){if(!evVid.paused)evVid.pause()}else if(evVid.paused)evVid.play().catch(()=>{});
     }
   }else if(evPh.length){const p=evPh[Math.floor(t/Math.max(2,EV.sec))%evPh.length];if(p.complete&&p.width)m=p}
-  if(m){bgImg=m;if(bgMode!==2)setBg(2)}
+  if(m)bgImg=m;
 }
 async function evSeek(t){
   if(!evVid||!evVid.duration)return;
